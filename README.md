@@ -52,7 +52,9 @@ git clone https://github.com/ryryry-3302/libfprint-focaltech-c652.git && cd libf
 meson setup build --prefix=/usr
 ninja -C build
 sudo ninja -C build install
-sudo systemctl enable --now fprintd.service
+[ -f /etc/libfprint-focaltech-c652.conf ] || \
+  sudo install -m 644 packaging/libfprint-focaltech-c652.conf /etc/libfprint-focaltech-c652.conf
+sudo systemctl restart fprintd.service                     # pick up the new driver
 fprintd-enroll -f right-index-finger                       # 40 touches: move around your fingertip
 fprintd-verify
 ```
